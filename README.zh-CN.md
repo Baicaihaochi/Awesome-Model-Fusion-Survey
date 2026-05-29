@@ -54,7 +54,6 @@ Model Fusion 旨在把多个 source models 的 capabilities、knowledge、repres
 - Applications
 - Challenges
 - Citation
-- References
 
 ---
 
@@ -299,7 +298,3 @@ Behavior-Level Fusion 使用 source models 的 observable behaviors 训练 targe
 ```
 
 ---
-
-## References
-
-上文所列 papers 的 BibTeX entries 汇总在 `references.bib`。

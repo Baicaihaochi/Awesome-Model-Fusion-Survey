@@ -57,7 +57,6 @@ Model fusion integrates capabilities, knowledge, representations, or behaviors f
 - Applications
 - Challenges
 - Citation
-- References
 
 ---
 
@@ -302,7 +301,3 @@ If this resource or the survey is useful, please cite:
 ```
 
 ---
-
-## References
-
-BibTeX entries for the papers listed above are collected in `references.bib`.
