@@ -1,0 +1,314 @@
+# From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models
+
+[![Preprints](https://img.shields.io/badge/Preprints-Paper-blue)](https://www.preprints.org/frontend/manuscript/412c5de33e20b4c7364a754d6fcab767/download_pub)
+
+A curated list of papers and resources organized around the survey:
+
+**From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models**.
+
+This repository follows the same single-page awesome-list style as
+Awesome-Model-Merging-Methods-Theories-Applications,
+but uses the three-level taxonomy proposed in our survey:
+**parameter-level fusion**, **representation-level fusion**, and **behavior-level fusion**.
+
+The public preprint is linked by the badge above. The local survey draft is available at `main.pdf`.
+
+---
+
+## News
+
+- 2026-05-29: Paper released on Preprints.
+
+---
+
+## Abstract
+
+Model fusion integrates capabilities, knowledge, representations, or behaviors from source models into a single target model that can be used without complete source models at inference time. This survey organizes prior work by the main fusion signal: parameters, intermediate representations, or observable behaviors. It also covers metrics, benchmarks, applications, challenges, and future directions for reliable model fusion.
+
+<p align="center">
+  <img src="./imgs/figure1_general_model_fusion.png" alt="Model fusion overview" width="780"/>
+</p>
+
+<p align="center">
+  <img src="./imgs/three_levels_tradeoffs.png" alt="Three levels of model fusion" width="780"/>
+</p>
+
+---
+
+## Citation
+
+If this resource or the survey is useful, please cite the survey draft. Citation metadata can be filled in after publication.
+
+```bibtex
+@article{cai2026modelfusion,
+  title  = {From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models},
+  author = {Cai, Shuo and Gu, Yanggan and Wang, Zihao and Wang, Yuanyi and Yan, Yibo and Wang, Wenjun and Liu, Yuhang and Zhu, Guanghao and Huang, Sirui and Li, Ming and Yang, Hongxia},
+  year   = {2026}
+}
+```
+
+---
+
+## Framework
+
+- Definition
+- News
+- Taxonomy
+- Surveys
+- Parameter-Level Fusion
+  - Arithmetic Rules
+  - Subspace Methods
+  - Optimization Methods
+  - Module Fusion
+- Representation-Level Fusion
+  - Weighting and Representation Matching
+  - Closed-Form Representation Solvers
+  - Backpropagation-Based Representation Transfer
+- Behavior-Level Fusion
+  - Distribution Fusion
+  - Demonstration Fusion
+  - Feedback Fusion
+  - On-Policy and Trajectory-Level Fusion
+- Benchmarks and Toolkits
+- Evaluation Metrics
+- Applications
+- Challenges
+- References
+
+---
+
+## Definition
+
+Given a set of source models, **model fusion** aims to integrate their capabilities, knowledge, representations, or behaviors into a single target model, so that the resulting model can operate at inference time without relying on complete source models.
+
+---
+
+## Taxonomy
+
+The survey classifies model fusion by the main source signal used during fusion:
+
+| Level | Main Signal | Typical Access Requirement | Typical Strength | Common Limitation |
+| --- | --- | --- | --- | --- |
+| Parameter-level fusion | Source weights, task vectors, checkpoints, modules | White-box parameter access | Low-cost direct construction of one deployable model | Sensitive to parameter alignment and source compatibility |
+| Representation-level fusion | Hidden states, activations, attention maps, representation drift | Hidden-state or calibration access | Diagnoses and repairs internal mismatch | Needs calibration data and reliable layer/component matching |
+| Behavior-level fusion | Logits, outputs, demonstrations, preferences, rewards, trajectories | Output/API access may be enough | Works for heterogeneous or closed-source models | Training/query cost and behavior aggregation risk |
+
+<p align="center">
+  <img src="./imgs/figure2_attention_aware_timeline.png" alt="Model fusion timeline" width="820"/>
+</p>
+
+---
+
+## Surveys
+
+| Paper Title | Year | Venue | Coverage |
+| --- | :---: | :---: | --- |
+| [From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models](https://www.preprints.org/frontend/manuscript/412c5de33e20b4c7364a754d6fcab767/download_pub) | 2026 | Preprints | Unified parameter-, representation-, and behavior-level model fusion |
+| [Model Merging in the Era of Large Language Models: Methods, Applications, and Future Directions](https://arxiv.org/abs/2603.09938) | 2026 | arXiv | Parameter and representation-level model merging |
+| [Model Merging in LLMs, MLLMs, and Beyond: Methods, Theories, Applications, and Opportunities](https://doi.org/10.1145/3787849) | 2026 | CSUR | Model merging methods, theories, and applications |
+| [A Survey of On-Policy Distillation for Large Language Models](https://arxiv.org/abs/2604.00626) | 2026 | arXiv | Behavior-level on-policy distillation |
+| [Scaling Intelligence Through Model Merging: A Comprehensive Survey](https://arxiv.org/abs/2505.02247) | 2025 | arXiv | Model merging and scalable model reuse |
+| [Democratizing AI Through Model Fusion: A Comprehensive Review and Future Directions](https://www.sciencedirect.com/science/article/pii/S295016012500049X) | 2025 | AI Open | Broad model fusion review |
+| [From Task-Specific Models to Unified Systems: A Review of Model Merging Approaches](https://arxiv.org/abs/2503.08998) | 2025 | arXiv | Model merging approaches |
+| [A Survey on Model MoErging](https://openreview.net/forum?id=u0azVc9Y0y) | 2024 | arXiv | Routing and expert recycling |
+| [Deep Model Fusion: A Survey](https://doi.org/10.1109/TNNLS.2025.3628666) | 2023 | arXiv | Model fusion before recent LLM-focused work |
+
+---
+
+## Parameter-Level Fusion
+
+Parameter-level fusion directly operates on source parameters, parameter deltas, checkpoints, or modules to form the target model.
+
+### Arithmetic Rules
+
+| Method | Year | Venue | Source Relation | Fusion Object | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [SWA](http://auai.org/uai2018/proceedings/papers/313.pdf) | 2018 | UAI | Checkpoint trajectory | Checkpoints | CNN/CV classifiers |
+| [Model Soups / Avg](https://proceedings.mlr.press/v162/wortsman22a.html) | 2022 | ICML | Same-base fine-tuned sources | Full weights | CLIP/ViT |
+| [Task Arithmetic](https://openreview.net/forum?id=6t0Kwf8-jrj) | 2023 | ICLR | Same-base task vectors | Per-task vectors | CLIP, GPT-2, T5 |
+| [TIES-Merging](https://proceedings.neurips.cc/paper_files/paper/2023/hash/1644c9af28ab7916874f6fd6228a9bcf-Abstract-Conference.html) | 2023 | NeurIPS | Same-base task vectors | Per-task deltas | ViT, T5 |
+| [DARE](https://proceedings.mlr.press/v235/yu24p.html) | 2024 | ICML | Homologous same-base models | Per-task deltas | BERT/RoBERTa, Llama |
+| [DELLA-Merging](https://doi.org/10.48550/arXiv.2406.11617) | 2024 | arXiv | Same-base task vectors | Per-task deltas | Llama-2 experts |
+| [DiffSoup](https://doi.org/10.1007/978-3-031-73036-8_15) | 2024 | ECCV | Shared diffusion checkpoint | Diffusion weights | Text-to-image diffusion |
+
+### Subspace Methods
+
+| Method | Year | Venue | Source Relation | Fusion Object | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [KnOTS](https://openreview.net/pdf?id=67X93aZHII) | 2025 | ICLR | Same-base LoRA sources | LoRA task updates | CLIP-ViT, Llama3 |
+| [DOP](https://arxiv.org/abs/2506.15453) | 2025 | NeurIPS | Sequential same-base experts | Task and merged updates | ViT, Flan-T5 |
+| [Iso-C / CTS](https://arxiv.org/abs/2502.04959) | 2025 | ICML | Same-base task matrices | Aggregated task matrix | CLIP-ViT, LLMs |
+| [TSV](https://openaccess.thecvf.com/content/CVPR2025/html/Gargiulo_Task_Singular_Vectors_Reducing_Task_Interference_in_Model_Merging_CVPR_2025_paper.html) | 2025 | CVPR | Same-base task matrices | Per-task matrices | CLIP-ViT |
+
+### Optimization Methods
+
+| Method | Year | Venue | Source Relation | Fusion Object | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [AWD](https://arxiv.org/abs/2411.18729) | 2024 | arXiv | Same-base task vectors | Disentangled task vectors | ViT, RoBERTa |
+| [WUDI](https://proceedings.mlr.press/v267/cheng25h.html) | 2025 | ICML | Same-base task vectors | Merged task vector | ViT, RoBERTa, Llama |
+| [DOGE](https://arxiv.org/abs/2504.17085) | 2025 | ICML | Same-base task vectors | Modified merged update | Vision and NLP models |
+| [GCWM](https://arxiv.org/abs/2605.09608) | 2026 | arXiv | Continual same-backbone updates | Cumulative update state | Qwen3 |
+
+### Module Fusion
+
+| Method | Year | Venue | Source Relation | Fusion Object | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [AdapterSoup](https://aclanthology.org/2023.findings-eacl.144/) | 2023 | EACL Findings | Shared-backbone adapters | Adapters | GPT-2 |
+| [Lora-Flow](https://aclanthology.org/2024.acl-long.699/) | 2024 | ACL | Shared-backbone LoRAs | LoRA modules | Llama-2 |
+| [HydraOpt](https://aclanthology.org/2025.emnlp-main.1365/) | 2025 | EMNLP | Shared-backbone adapters | Low-rank adapters | Llama/Qwen-style LLMs |
+| [LoRASoup](https://aclanthology.org/2025.coling-industry.14/) | 2025 | COLING Industry | Shared-backbone LoRAs | LoRA modules | Llama-7B |
+
+---
+
+## Representation-Level Fusion
+
+Representation-level fusion uses hidden states, activations, attention maps, or representation drift as the main signal for target construction or repair.
+
+### Weighting and Representation Matching
+
+| Method | Year | Venue | Source Relation | Fused Scope | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [REPAIR](https://openreview.net/forum?id=gU5sJ6ZggcX) | 2023 | ICLR | Same architecture after permutation alignment | Normalization/statistics | CNN classifiers |
+| [ZipIt!](https://openreview.net/pdf?id=LEYUkvdUhq) | 2024 | ICLR | Architecture-compatible sources | Linear and attention components | Vision Transformers/classifiers |
+| [Transformer Fusion](https://openreview.net/forum?id=voM1Lp7n8a) | 2024 | ICLR | Aligned Transformer variants | Linear and attention components | Transformer encoders/enc-dec |
+| [AIM](https://openreview.net/forum?id=T4qJuQCFAK) | 2025 | NeurIPS | Same-base LLM checkpoints | Full parameters | Decoder-only LLMs |
+| [ACM](https://arxiv.org/abs/2505.14009) | 2025 | arXiv | Same-base LLM checkpoints | Full parameters | Decoder-only LLMs |
+| [MAGIC](https://doi.org/10.48550/arXiv.2512.19320) | 2025 | arXiv | Same-base or aligned sources | Full parameters and normalization | CV and Llama merging |
+| [Merging Beyond](https://arxiv.org/abs/2602.03237) | 2026 | arXiv | Sequential same-backbone updates | Full and linear parameters | Streaming LLM updates |
+
+### Closed-Form Representation Solvers
+
+| Method | Year | Venue | Source Relation | Fused Scope | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [RegMean](https://openreview.net/forum?id=FCnohuR6AnM) | 2023 | ICLR | Same architecture and tokenizer | Linear modules | Language models |
+| [LoRM](https://openreview.net/forum?id=ROpY0qRUXL) | 2025 | ICLR | PEFT modules over compatible bases | Linear and LoRA modules | LoRA-equipped models |
+| [IterIS](https://openaccess.thecvf.com/content/CVPR2025/html/Chen_IterIS_Iterative_Inference-Solving_Alignment_for_LoRA_Merging_CVPR_2025_paper.html) | 2025 | CVPR | Compatible LoRA adapters | PEFT modules | Text-to-image, VLM, LLM adapters |
+| [LOT-Merging](https://openreview.net/forum?id=79j0yD3DWU) | 2025 | NeurIPS | Same-base task-vector checkpoints | Linear and normalization modules | Transformer/LLM checkpoints |
+| [RegMean++](https://openreview.net/forum?id=aHUzHRgC4m) | 2026 | TMLR | Same-family compatible models | Linear modules | Encoder, enc-dec, decoder-only |
+| [FeatCal](https://arxiv.org/abs/2605.13030) | 2026 | arXiv | Heterogeneous or projection-needed sources | Linear, normalization, PEFT modules | Post-merging decoder-only LLMs |
+
+### Backpropagation-Based Representation Transfer
+
+| Method | Year | Venue | Source Relation | Fused Scope | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [Patient KD](https://doi.org/10.18653/v1/d19-1441) | 2019 | EMNLP | Teacher-student | Full parameters | BERT-style encoders |
+| [TinyBERT](https://aclanthology.org/2020.findings-emnlp.372) | 2020 | EMNLP Findings | Teacher-student | Full parameters | BERT-style encoders |
+| [Task-aware LWD](https://proceedings.mlr.press/v202/liang23c.html) | 2023 | ICML | Teacher-student | Full parameters and adapters | LM compression |
+| [Representation Surgery](https://arxiv.org/abs/2402.02705) | 2024 | ICML | Same-base multi-task merged models | Repair modules | Encoder-based multi-task models |
+| [Surgeryv2](https://arxiv.org/abs/2410.14389) | 2024 | arXiv | Same-base multi-task merged models | Repair modules | Aligned-tokenizer settings |
+| [ProbSurgery](https://openreview.net/forum?id=a02CH43z1G) | 2025 | ICML | Same-base multi-task merged models | Repair modules | Multi-task model merging |
+| [RECALL](https://aclanthology.org/2025.emnlp-main.829/) | 2025 | EMNLP | Continual same-family checkpoints | Linear and normalization modules | In-domain checkpoint sequences |
+| [NUFILT](https://openreview.net/forum?id=HDIf3fYqPP) | 2026 | ICLR | Continual same-backbone checkpoints | Full parameters and PEFT modules | Data-free continual merging |
+
+---
+
+## Behavior-Level Fusion
+
+Behavior-level fusion trains a target model using observable source behaviors such as token distributions, sampled responses, rationales, preferences, rewards, verifier labels, or trajectories.
+
+### Distribution Fusion
+
+| Method | Year | Venue | Source Relation | Behavior Signal | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [Knowledge Distillation](http://arxiv.org/abs/1503.02531) | 2015 | NeurIPS DL Workshop | Teacher-student | Soft outputs | General neural networks |
+| [DistilBERT](https://arxiv.org/abs/1910.01108) | 2019 | NeurIPS Workshop | BERT teacher-student | Token distributions | BERT encoders |
+| [InfiGFusion](https://openreview.net/forum?id=qAggjeV2JO) | 2025 | NeurIPS | Multi-source LLMs | Logit geometry | Decoder-only LLMs |
+
+### Demonstration Fusion
+
+| Method | Year | Venue | Source Relation | Behavior Signal | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [Instruction Distillation](https://arxiv.org/abs/2212.13972) | 2023 | arXiv | Stronger teacher | Instruction responses | LLM rankers |
+| [GPT4All](https://github.com/nomic-ai/gpt4all) | 2023 | GitHub | API teacher | Assistant demonstrations | Chatbot tuning |
+| [Distilling Step-by-Step](https://arxiv.org/abs/2305.02301) | 2023 | ACL | Larger LLM teacher | Rationales and labels | Small reasoning LMs |
+| [Teaching Small LMs to Reason](https://aclanthology.org/2023.acl-short.151) | 2023 | ACL | Reasoning teacher | Chain-of-thought rationales | Small LMs |
+
+### Feedback Fusion
+
+| Method | Year | Venue | Source Relation | Behavior Signal | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [Zephyr](https://openreview.net/forum?id=aKkAwZB6JV) | 2024 | COLM | Aligned teacher | Preference data | Chat alignment |
+| [FuseChat](https://aclanthology.org/2025.emnlp-main.1096/) | 2025 | EMNLP | Chat-model sources | Responses and preferences | Chat fusion |
+| [InfiFPO](https://openreview.net/forum?id=ZwBtDbuzjY) | 2025 | NeurIPS | Source preferences | Preference optimization | LLM fusion |
+
+### On-Policy and Trajectory-Level Fusion
+
+| Method | Year | Venue | Source Relation | Behavior Signal | Setting |
+| --- | :---: | :---: | --- | --- | --- |
+| [DAgger](https://proceedings.mlr.press/v15/ross11a.html) | 2011 | AISTATS | Expert policy | Learner-state actions | Imitation learning |
+| [GKD / OPD](https://arxiv.org/abs/2306.13649) | 2024 | ICLR | Teacher on student states | Self-generated sequences | Autoregressive LMs |
+| [Self-Distilled Reasoner](https://arxiv.org/abs/2601.18734) | 2026 | arXiv | Self-distillation | Reasoning traces | Reasoning LLMs |
+| [SODA](https://arxiv.org/abs/2604.03873) | 2026 | arXiv | Black-box teacher | Semi-on-policy data | Black-box distillation |
+| [Lightning OPD](https://arxiv.org/abs/2604.13010) | 2026 | arXiv | Teacher-logit source | Offline OPD signals | Reasoning LLMs |
+| [TIP](https://arxiv.org/abs/2604.14084) | 2026 | arXiv | Sampled-token teacher | Token-importance signals | Token-efficient OPD |
+| [Demystifying OPD](https://arxiv.org/abs/2604.08527) | 2026 | arXiv | Rollout teacher | Stabilized token signals | OPD stabilization |
+| [Video-OPD](https://arxiv.org/abs/2602.02994) | 2026 | arXiv | Multimodal teacher | Video trajectories | Video grounding MLLMs |
+| [X-OPD](https://arxiv.org/abs/2603.24596) | 2026 | arXiv | Cross-modal teacher | Speech trajectories | Speech LLM alignment |
+
+---
+
+## Benchmarks and Toolkits
+
+| Resource | Year | Venue | Modalities | Heterogeneity | Fusion Type | Evaluation Focus | Open |
+| --- | :---: | :---: | --- | :---: | --- | --- | :---: |
+| [Realistic Evaluation](https://arxiv.org/abs/2409.18314) | 2024 | arXiv | Vision, text | Partial | Vision/text merging | Accuracy, compositionality | Yes |
+| [Model-GLUE](https://arxiv.org/abs/2410.05357) | 2024 | NeurIPS Datasets and Benchmarks | LLM | Yes | Heterogeneous LLM merging | Model selection, aggregation | Yes |
+| [MergeKit](https://aclanthology.org/2024.emnlp-industry.36/) | 2024 | EMNLP Industry | LLM | Partial | Recipe-based merging | Leaderboard performance | Yes |
+| [EMR-Merging](https://arxiv.org/abs/2405.17461) | 2024 | NeurIPS | Vision, text, LLM, MLLM | Partial | Tuning-free merging | Accuracy, scalability | Yes |
+| [Merging at Scale](https://arxiv.org/abs/2412.04144) | 2024 | arXiv | LLM | No | LLM merging | Scaling, expert count | No |
+| [SMM-Bench](https://openreview.net/forum?id=34p2hPxY3P) | 2025 | AutoML | LLM | Partial | Surrogate merge search | Search cost, ranking | Yes |
+| [Mergenetic](https://aclanthology.org/2025.acl-demo.55/) | 2025 | ACL Demo | LLM | Partial | Evolutionary merging | Fitness, search efficiency | Yes |
+| [FusionBench](http://jmlr.org/papers/v26/25-1243.html) | 2025 | JMLR | Vision, text, LLM, MLLM | Partial | Merging, ensemble, mixing | Accuracy, robustness, OOD | Yes |
+| [MergeBench](https://openreview.net/forum?id=rw50iUoyLu) | 2025 | NeurIPS Datasets and Benchmarks | LLM | No | Domain LLM merging | Accuracy, forgetting, runtime | Yes |
+| [OptMerge](https://arxiv.org/abs/2505.19892) | 2026 | ICLR | MLLM | Yes | MLLM merging | VQA, OCR, grounding | Yes |
+| [Merging Scaling Law](https://arxiv.org/abs/2509.24244) | 2026 | ICML | LLM | No | Large-scale LLM merging | Scaling law, expert count | Yes |
+| [M2RL](https://arxiv.org/abs/2602.12566) | 2026 | arXiv | LLM | No | RLVR merging / OPD | Synergy, interference, efficiency | Yes |
+
+---
+
+## Evaluation Metrics
+
+| Dimension | Question | Representative Metrics | Use Condition |
+| --- | --- | --- | --- |
+| Overall quality | Is the target model strong overall? | Average score, mean task score, mean capability score | Core metric for most benchmarks |
+| Capability retention | How much source capability is kept? | Normalized performance, retention ratio, worst source-task drop | Source tasks or capabilities are known |
+| Interference and transfer | Does fusion hurt or help related tasks? | Local task drop, negative transfer rate, held-out task score | Task combinations or held-out settings are defined |
+| Internal alignment | Are fusion signals matched? | Representation drift, output-distribution gap, calibration error | Hidden states, logits, or output distributions are available |
+| Efficiency | How costly is fusion and deployment? | Fusion compute, source-query count, inference latency | Practical comparison across methods |
+| Safety and risk | Does fusion preserve constraints? | Harmful response rate, backdoor attack success rate, privacy leakage | Clear safety goal or threat model |
+
+---
+
+## Applications
+
+| Application | Typical Fusion Levels | Representative Directions |
+| --- | --- | --- |
+| Continual learning | Parameter, representation, behavior | Add new task/domain knowledge while limiting forgetting |
+| Capability and domain integration | Parameter, representation, behavior | Combine task, domain, language, or expert capabilities |
+| Safety and control | Parameter, behavior | Preserve safety, transfer alignment, weaken unwanted behavior |
+| Model compression | Representation, behavior, module-level parameter fusion | Transfer or fold multiple source capabilities into compact deployable targets |
+
+---
+
+## Challenges
+
+| Challenge | Why It Matters |
+| --- | --- |
+| Theoretical foundations and applicability conditions | The field still lacks clear rules for when each fusion level works under different source compatibility, task conflict, data access, and target-capacity conditions |
+| Heterogeneous source alignment | Different architectures, tokenizers, modalities, and output spaces break direct parameter or representation correspondence |
+| Incomplete evaluation | Average scores can hide local capability drops, source-task forgetting, budget differences, and behavior-level losses |
+| Trustworthy model fusion | Unsafe behavior, backdoors, private data, and unclear ownership can propagate from source models into the fused target |
+
+---
+
+## Notes
+
+- Categories follow the survey's three-level taxonomy rather than the taxonomy in the referenced awesome-model-merging repository.
+- Some methods are boundary cases and may use multiple signals. They are placed under the level that provides the main fusion signal in the survey.
+- This list is initialized from the local survey draft and its appendix tables. It can be expanded with new papers, code links, and accepted venue updates.
+
+---
+
+## References
+
+BibTeX entries for the papers listed above are collected in `references.bib`.
