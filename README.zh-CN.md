@@ -67,7 +67,6 @@
   - 反馈融合
   - 在线策略与轨迹级融合
 - 基准与工具
-- 评估指标
 - 应用
 - 挑战
 - 参考文献
@@ -260,19 +259,6 @@
 | [OptMerge](https://arxiv.org/abs/2505.19892) | 2026 | ICLR | MLLM | Yes | MLLM merging | VQA, OCR, grounding | Yes |
 | [Merging Scaling Law](https://arxiv.org/abs/2509.24244) | 2026 | ICML | LLM | No | Large-scale LLM merging | Scaling law, expert count | Yes |
 | [M2RL](https://arxiv.org/abs/2602.12566) | 2026 | arXiv | LLM | No | RLVR merging / OPD | Synergy, interference, efficiency | Yes |
-
----
-
-## 评估指标
-
-| 维度 | 问题 | 代表指标 | 适用条件 |
-| --- | --- | --- | --- |
-| 整体质量 | 目标模型整体是否足够强？ | Average score, mean task score, mean capability score | 大多数 benchmark 的核心指标 |
-| 能力保持 | 源模型能力保留了多少？ | Normalized performance, retention ratio, worst source-task drop | 已知源任务或源能力时使用 |
-| 干扰与迁移 | 融合是否伤害或提升相关任务？ | Local task drop, negative transfer rate, held-out task score | 定义了任务组合或 held-out 设置时使用 |
-| 内部对齐 | 融合信号是否匹配？ | Representation drift, output-distribution gap, calibration error | 可访问隐状态、logits 或输出分布时使用 |
-| 效率 | 融合和部署成本如何？ | Fusion compute, source-query count, inference latency | 比较实际融合方法时需要 |
-| 安全与风险 | 融合后是否保持约束？ | Harmful response rate, backdoor attack success rate, privacy leakage | 有明确安全目标或威胁模型时使用 |
 
 ---
 

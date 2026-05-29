@@ -70,7 +70,6 @@ If this resource or the survey is useful, please cite the survey draft. Citation
   - Feedback Fusion
   - On-Policy and Trajectory-Level Fusion
 - Benchmarks and Toolkits
-- Evaluation Metrics
 - Applications
 - Challenges
 - References
@@ -263,19 +262,6 @@ Behavior-level fusion trains a target model using observable source behaviors su
 | [OptMerge](https://arxiv.org/abs/2505.19892) | 2026 | ICLR | MLLM | Yes | MLLM merging | VQA, OCR, grounding | Yes |
 | [Merging Scaling Law](https://arxiv.org/abs/2509.24244) | 2026 | ICML | LLM | No | Large-scale LLM merging | Scaling law, expert count | Yes |
 | [M2RL](https://arxiv.org/abs/2602.12566) | 2026 | arXiv | LLM | No | RLVR merging / OPD | Synergy, interference, efficiency | Yes |
-
----
-
-## Evaluation Metrics
-
-| Dimension | Question | Representative Metrics | Use Condition |
-| --- | --- | --- | --- |
-| Overall quality | Is the target model strong overall? | Average score, mean task score, mean capability score | Core metric for most benchmarks |
-| Capability retention | How much source capability is kept? | Normalized performance, retention ratio, worst source-task drop | Source tasks or capabilities are known |
-| Interference and transfer | Does fusion hurt or help related tasks? | Local task drop, negative transfer rate, held-out task score | Task combinations or held-out settings are defined |
-| Internal alignment | Are fusion signals matched? | Representation drift, output-distribution gap, calibration error | Hidden states, logits, or output distributions are available |
-| Efficiency | How costly is fusion and deployment? | Fusion compute, source-query count, inference latency | Practical comparison across methods |
-| Safety and risk | Does fusion preserve constraints? | Harmful response rate, backdoor attack success rate, privacy leakage | Clear safety goal or threat model |
 
 ---
 
