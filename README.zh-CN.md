@@ -30,20 +30,6 @@ Model Fusion 旨在把多个 source models 的 capabilities、knowledge、repres
 
 ---
 
-## 引用
-
-如果本资源或综述对你有帮助，请引用论文草稿。正式发表后可更新引用信息。
-
-```bibtex
-@article{cai2026modelfusion,
-  title  = {From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models},
-  author = {Cai, Shuo and Gu, Yanggan and Wang, Zihao and Wang, Yuanyi and Yan, Yibo and Wang, Wenjun and Liu, Yuhang and Zhu, Guanghao and Huang, Sirui and Li, Ming and Yang, Hongxia},
-  year   = {2026}
-}
-```
-
----
-
 ## 目录
 
 - 最新动态
@@ -67,6 +53,7 @@ Model Fusion 旨在把多个 source models 的 capabilities、knowledge、repres
 - Benchmarks and Toolkits
 - Applications
 - Challenges
+- Citation
 - References
 
 ---
@@ -291,6 +278,25 @@ Behavior-Level Fusion 使用 source models 的 observable behaviors 训练 targe
 - 分类遵循综述中的三层 taxonomy，而不是参考仓库中的模型合并 taxonomy。
 - 一些方法可能同时使用多类信号；本列表按照综述中认定的主要融合信号放置。
 - 本列表基于本地综述草稿及附录表格初始化，后续可继续补充新论文、代码与录用信息。
+
+---
+
+## Citation
+
+如果本资源或综述对你有帮助，请引用：
+
+```bibtex
+@article{202605.2007,
+	doi = {10.20944/preprints202605.2007.v1},
+	url = {https://doi.org/10.20944/preprints202605.2007.v1},
+	year = 2026,
+	month = {May},
+	publisher = {Preprints},
+	author = {Shuo Cai and Yanggan Gu and Zihao Wang and Yuanyi Wang and Yibo Yan and Wenjun Wang and Yuhang Liu and Guanghao Zhu and Sirui Huang and Ming Li and Hongxia Yang},
+	title = {From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models},
+	journal = {Preprints}
+}
+```
 
 ---
 

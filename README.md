@@ -33,20 +33,6 @@ Model fusion integrates capabilities, knowledge, representations, or behaviors f
 
 ---
 
-## Citation
-
-If this resource or the survey is useful, please cite the survey draft. Citation metadata can be filled in after publication.
-
-```bibtex
-@article{cai2026modelfusion,
-  title  = {From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models},
-  author = {Cai, Shuo and Gu, Yanggan and Wang, Zihao and Wang, Yuanyi and Yan, Yibo and Wang, Wenjun and Liu, Yuhang and Zhu, Guanghao and Huang, Sirui and Li, Ming and Yang, Hongxia},
-  year   = {2026}
-}
-```
-
----
-
 ## Framework
 
 - Definition
@@ -70,6 +56,7 @@ If this resource or the survey is useful, please cite the survey draft. Citation
 - Benchmarks and Toolkits
 - Applications
 - Challenges
+- Citation
 - References
 
 ---
@@ -294,6 +281,25 @@ Behavior-level fusion trains a target model using observable source behaviors su
 - Categories follow the survey's three-level taxonomy rather than the taxonomy in the referenced awesome-model-merging repository.
 - Some methods are boundary cases and may use multiple signals. They are placed under the level that provides the main fusion signal in the survey.
 - This list is initialized from the local survey draft and its appendix tables. It can be expanded with new papers, code links, and accepted venue updates.
+
+---
+
+## Citation
+
+If this resource or the survey is useful, please cite:
+
+```bibtex
+@article{202605.2007,
+	doi = {10.20944/preprints202605.2007.v1},
+	url = {https://doi.org/10.20944/preprints202605.2007.v1},
+	year = 2026,
+	month = {May},
+	publisher = {Preprints},
+	author = {Shuo Cai and Yanggan Gu and Zihao Wang and Yuanyi Wang and Yibo Yan and Wenjun Wang and Yuhang Liu and Guanghao Zhu and Sirui Huang and Ming Li and Hongxia Yang},
+	title = {From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models},
+	journal = {Preprints}
+}
+```
 
 ---
 
