@@ -2,6 +2,8 @@
 
 [![Preprints](https://img.shields.io/badge/Preprints-Paper-blue)](https://www.preprints.org/frontend/manuscript/412c5de33e20b4c7364a754d6fcab767/download_pub)
 
+[简体中文](README.zh-CN.md)
+
 A curated list of papers and resources organized around the survey:
 
 **From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models**.
@@ -24,10 +26,6 @@ The public preprint is linked by the badge above. The local survey draft is avai
 ## Abstract
 
 Model fusion integrates capabilities, knowledge, representations, or behaviors from source models into a single target model that can be used without complete source models at inference time. This survey organizes prior work by the main fusion signal: parameters, intermediate representations, or observable behaviors. It also covers metrics, benchmarks, applications, challenges, and future directions for reliable model fusion.
-
-<p align="center">
-  <img src="./imgs/figure1_general_model_fusion.png" alt="Model fusion overview" width="780"/>
-</p>
 
 <p align="center">
   <img src="./imgs/three_levels_tradeoffs.png" alt="Three levels of model fusion" width="780"/>

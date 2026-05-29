@@ -2,6 +2,8 @@
 
 [![Preprints](https://img.shields.io/badge/Preprints-Paper-blue)](https://www.preprints.org/frontend/manuscript/412c5de33e20b4c7364a754d6fcab767/download_pub)
 
+[English](README.md)
+
 本仓库围绕综述论文整理模型融合相关论文与资源：
 
 **From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models**。
@@ -21,10 +23,6 @@
 ## 摘要
 
 模型融合旨在把多个源模型的能力、知识、表征或行为整合到一个目标模型中，并使目标模型在推理时不依赖完整源模型。我们的综述按照融合过程中主要使用的信号，将相关工作组织为参数级融合、表征级融合和行为级融合，并进一步总结评估指标、基准、应用场景、挑战和未来方向。
-
-<p align="center">
-  <img src="./imgs/figure1_general_model_fusion.png" alt="Model fusion overview" width="780"/>
-</p>
 
 <p align="center">
   <img src="./imgs/three_levels_tradeoffs.png" alt="Three levels of model fusion" width="780"/>
