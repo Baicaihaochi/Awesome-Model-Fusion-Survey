@@ -91,6 +91,10 @@ The survey classifies model fusion by the main source signal used during fusion:
 | Behavior-level fusion | Logits, outputs, demonstrations, preferences, rewards, trajectories | Output/API access may be enough | Works for heterogeneous or closed-source models | Training/query cost and behavior aggregation risk |
 
 <p align="center">
+  <img src="./imgs/taxonomy.png" alt="Model fusion taxonomy" width="820"/>
+</p>
+
+<p align="center">
   <img src="./imgs/figure2_attention_aware_timeline.png" alt="Model fusion timeline" width="820"/>
 </p>
 

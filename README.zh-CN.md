@@ -4,11 +4,11 @@
 
 [English](README.md)
 
-本仓库围绕综述论文整理模型融合相关论文与资源：
+本仓库围绕综述论文整理 Model Fusion 相关论文与资源：
 
 **From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models**。
 
-本仓库参考 Awesome-Model-Merging-Methods-Theories-Applications 的单页 awesome-list 形式，但分类完全按照我们综述中的三层 taxonomy：**参数级融合**、**表征级融合**、**行为级融合**。
+本仓库参考 Awesome-Model-Merging-Methods-Theories-Applications 的单页 awesome-list 形式，但分类完全按照我们综述中的三层 taxonomy：**Parameter-Level Fusion**、**Representation-Level Fusion**、**Behavior-Level Fusion**。
 
 公开预印本可通过上方 Preprints 小图标进入。本地论文草稿位于 `main.pdf`。
 
@@ -22,7 +22,7 @@
 
 ## 摘要
 
-模型融合旨在把多个源模型的能力、知识、表征或行为整合到一个目标模型中，并使目标模型在推理时不依赖完整源模型。我们的综述按照融合过程中主要使用的信号，将相关工作组织为参数级融合、表征级融合和行为级融合，并进一步总结评估指标、基准、应用场景、挑战和未来方向。
+Model Fusion 旨在把多个 source models 的 capabilities、knowledge、representations 或 behaviors 整合到一个 target model 中，并使 target model 在 inference 时不依赖完整 source models。我们的综述按照 fusion 过程中主要使用的 signal，将相关工作组织为 Parameter-Level Fusion、Representation-Level Fusion 和 Behavior-Level Fusion，并进一步总结 evaluation、benchmarks、applications、challenges 和 future directions。
 
 <p align="center">
   <img src="./imgs/three_levels_tradeoffs.png" alt="Three levels of model fusion" width="780"/>
@@ -47,45 +47,49 @@
 ## 目录
 
 - 最新动态
-- 定义
-- 分类体系
-- 相关综述
-- 参数级融合
+- Definition
+- Taxonomy
+- Surveys
+- Parameter-Level Fusion
   - 算术规则
   - 子空间方法
   - 优化方法
   - 模块融合
-- 表征级融合
-  - 基于表征的加权与匹配
-  - 闭式表征求解器
-  - 基于反向传播的表征迁移
-- 行为级融合
+- Representation-Level Fusion
+  - Weighting and Representation Matching
+  - Closed-Form Representation Solvers
+  - Backpropagation-Based Representation Transfer
+- Behavior-Level Fusion
   - 分布融合
   - 示范融合
   - 反馈融合
   - 在线策略与轨迹级融合
-- 基准与工具
-- 应用
-- 挑战
-- 参考文献
+- Benchmarks and Toolkits
+- Applications
+- Challenges
+- References
 
 ---
 
-## 定义
+## Definition
 
-给定一组源模型，**模型融合**旨在把源模型的能力、知识、表征或行为整合到一个单一目标模型中，使目标模型在推理阶段不依赖完整源模型。
+给定一组 source models，**Model Fusion** 旨在把 source models 的 capabilities、knowledge、representations 或 behaviors 整合到一个单一 target model 中，使 target model 在 inference 阶段不依赖完整 source models。
 
 ---
 
-## 分类体系
+## Taxonomy
 
-综述按照融合过程中主要使用的源模型信号进行分类：
+综述按照 fusion 过程中主要使用的 source-model signal 进行分类：
 
-| 层级 | 主要信号 | 典型访问需求 | 主要优势 | 常见限制 |
+| Level | Main Signal | Typical Access Requirement | Typical Strength | Common Limitation |
 | --- | --- | --- | --- | --- |
-| 参数级融合 | 源权重、任务向量、checkpoint、模块 | 需要白盒参数访问 | 低成本直接构造可部署模型 | 对参数对齐和源模型兼容性敏感 |
-| 表征级融合 | 隐状态、激活、注意力图、表征漂移 | 需要隐状态或校准数据访问 | 可诊断并修复内部不匹配 | 依赖校准数据和可靠的层/组件匹配 |
-| 行为级融合 | logits、输出、示范、偏好、奖励、轨迹 | 只需输出/API 访问也可行 | 适合异构或闭源源模型 | 训练/查询成本较高，行为聚合存在风险 |
+| Parameter-Level Fusion | source weights, task vectors, checkpoints, modules | white-box parameter access | 低成本直接构造 deployable model | 对 parameter alignment 和 source compatibility 敏感 |
+| Representation-Level Fusion | hidden states, activations, attention maps, representation drift | hidden-state 或 calibration data access | 可诊断并修复 internal mismatch | 依赖 calibration data 和可靠的 layer/component matching |
+| Behavior-Level Fusion | logits, outputs, demonstrations, preferences, rewards, trajectories | output/API access 也可行 | 适合 heterogeneous 或 closed-source source models | training/query cost 较高，behavior aggregation 存在风险 |
+
+<p align="center">
+  <img src="./imgs/taxonomy.png" alt="Model fusion taxonomy" width="820"/>
+</p>
 
 <p align="center">
   <img src="./imgs/figure2_attention_aware_timeline.png" alt="Model fusion timeline" width="820"/>
@@ -93,29 +97,29 @@
 
 ---
 
-## 相关综述
+## 相关 Surveys
 
 | 论文标题 | 年份 | Venue | 覆盖范围 |
 | --- | :---: | :---: | --- |
-| [From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models](https://www.preprints.org/frontend/manuscript/412c5de33e20b4c7364a754d6fcab767/download_pub) | 2026 | Preprints | 统一覆盖参数级、表征级、行为级模型融合 |
-| [Model Merging in the Era of Large Language Models: Methods, Applications, and Future Directions](https://arxiv.org/abs/2603.09938) | 2026 | arXiv | 参数级和表征级模型合并 |
-| [Model Merging in LLMs, MLLMs, and Beyond: Methods, Theories, Applications, and Opportunities](https://doi.org/10.1145/3787849) | 2026 | CSUR | 模型合并方法、理论与应用 |
-| [A Survey of On-Policy Distillation for Large Language Models](https://arxiv.org/abs/2604.00626) | 2026 | arXiv | 行为级在线策略蒸馏 |
-| [Scaling Intelligence Through Model Merging: A Comprehensive Survey](https://arxiv.org/abs/2505.02247) | 2025 | arXiv | 模型合并与可扩展模型复用 |
-| [Democratizing AI Through Model Fusion: A Comprehensive Review and Future Directions](https://www.sciencedirect.com/science/article/pii/S295016012500049X) | 2025 | AI Open | 广义模型融合综述 |
-| [From Task-Specific Models to Unified Systems: A Review of Model Merging Approaches](https://arxiv.org/abs/2503.08998) | 2025 | arXiv | 模型合并方法 |
-| [A Survey on Model MoErging](https://openreview.net/forum?id=u0azVc9Y0y) | 2024 | arXiv | 路由与专家复用 |
-| [Deep Model Fusion: A Survey](https://doi.org/10.1109/TNNLS.2025.3628666) | 2023 | arXiv | 早期深度模型融合 |
+| [From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models](https://www.preprints.org/frontend/manuscript/412c5de33e20b4c7364a754d6fcab767/download_pub) | 2026 | Preprints | 统一覆盖 Parameter-Level、Representation-Level、Behavior-Level Model Fusion |
+| [Model Merging in the Era of Large Language Models: Methods, Applications, and Future Directions](https://arxiv.org/abs/2603.09938) | 2026 | arXiv | Parameter-Level 和 Representation-Level model merging |
+| [Model Merging in LLMs, MLLMs, and Beyond: Methods, Theories, Applications, and Opportunities](https://doi.org/10.1145/3787849) | 2026 | CSUR | model merging methods, theories, applications |
+| [A Survey of On-Policy Distillation for Large Language Models](https://arxiv.org/abs/2604.00626) | 2026 | arXiv | Behavior-Level on-policy distillation |
+| [Scaling Intelligence Through Model Merging: A Comprehensive Survey](https://arxiv.org/abs/2505.02247) | 2025 | arXiv | model merging 与 scalable model reuse |
+| [Democratizing AI Through Model Fusion: A Comprehensive Review and Future Directions](https://www.sciencedirect.com/science/article/pii/S295016012500049X) | 2025 | AI Open | broad Model Fusion survey |
+| [From Task-Specific Models to Unified Systems: A Review of Model Merging Approaches](https://arxiv.org/abs/2503.08998) | 2025 | arXiv | model merging approaches |
+| [A Survey on Model MoErging](https://openreview.net/forum?id=u0azVc9Y0y) | 2024 | arXiv | routing and expert recycling |
+| [Deep Model Fusion: A Survey](https://doi.org/10.1109/TNNLS.2025.3628666) | 2023 | arXiv | early deep model fusion |
 
 ---
 
-## 参数级融合
+## Parameter-Level Fusion
 
-参数级融合直接操作源模型参数、参数增量、checkpoint 或模块，以形成目标模型。
+Parameter-Level Fusion 直接操作 source parameters、parameter deltas、checkpoints 或 modules，以形成 target model。
 
 ### 算术规则
 
-| 方法 | 年份 | Venue | 源模型关系 | 融合对象 | 设置 |
+| Method | Year | Venue | Source Relation | Fusion Object | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [SWA](http://auai.org/uai2018/proceedings/papers/313.pdf) | 2018 | UAI | Checkpoint trajectory | Checkpoints | CNN/CV classifiers |
 | [Model Soups / Avg](https://proceedings.mlr.press/v162/wortsman22a.html) | 2022 | ICML | Same-base fine-tuned sources | Full weights | CLIP/ViT |
@@ -127,7 +131,7 @@
 
 ### 子空间方法
 
-| 方法 | 年份 | Venue | 源模型关系 | 融合对象 | 设置 |
+| Method | Year | Venue | Source Relation | Fusion Object | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [KnOTS](https://openreview.net/pdf?id=67X93aZHII) | 2025 | ICLR | Same-base LoRA sources | LoRA task updates | CLIP-ViT, Llama3 |
 | [DOP](https://arxiv.org/abs/2506.15453) | 2025 | NeurIPS | Sequential same-base experts | Task and merged updates | ViT, Flan-T5 |
@@ -136,7 +140,7 @@
 
 ### 优化方法
 
-| 方法 | 年份 | Venue | 源模型关系 | 融合对象 | 设置 |
+| Method | Year | Venue | Source Relation | Fusion Object | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [AWD](https://arxiv.org/abs/2411.18729) | 2024 | arXiv | Same-base task vectors | Disentangled task vectors | ViT, RoBERTa |
 | [WUDI](https://proceedings.mlr.press/v267/cheng25h.html) | 2025 | ICML | Same-base task vectors | Merged task vector | ViT, RoBERTa, Llama |
@@ -145,7 +149,7 @@
 
 ### 模块融合
 
-| 方法 | 年份 | Venue | 源模型关系 | 融合对象 | 设置 |
+| Method | Year | Venue | Source Relation | Fusion Object | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [AdapterSoup](https://aclanthology.org/2023.findings-eacl.144/) | 2023 | EACL Findings | Shared-backbone adapters | Adapters | GPT-2 |
 | [Lora-Flow](https://aclanthology.org/2024.acl-long.699/) | 2024 | ACL | Shared-backbone LoRAs | LoRA modules | Llama-2 |
@@ -154,13 +158,13 @@
 
 ---
 
-## 表征级融合
+## Representation-Level Fusion
 
-表征级融合以隐状态、激活、注意力图或表征漂移作为主要信号，用于构造或修复目标模型。
+Representation-Level Fusion 以 hidden states、activations、attention maps 或 representation drift 作为主要 signal，用于构造或修复 target model。
 
-### 基于表征的加权与匹配
+### Weighting and Representation Matching
 
-| 方法 | 年份 | Venue | 源模型关系 | 融合范围 | 设置 |
+| Method | Year | Venue | Source Relation | Fused Scope | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [REPAIR](https://openreview.net/forum?id=gU5sJ6ZggcX) | 2023 | ICLR | Same architecture after permutation alignment | Normalization/statistics | CNN classifiers |
 | [ZipIt!](https://openreview.net/pdf?id=LEYUkvdUhq) | 2024 | ICLR | Architecture-compatible sources | Linear and attention components | Vision Transformers/classifiers |
@@ -170,9 +174,9 @@
 | [MAGIC](https://doi.org/10.48550/arXiv.2512.19320) | 2025 | arXiv | Same-base or aligned sources | Full parameters and normalization | CV and Llama merging |
 | [Merging Beyond](https://arxiv.org/abs/2602.03237) | 2026 | arXiv | Sequential same-backbone updates | Full and linear parameters | Streaming LLM updates |
 
-### 闭式表征求解器
+### Closed-Form Representation Solvers
 
-| 方法 | 年份 | Venue | 源模型关系 | 融合范围 | 设置 |
+| Method | Year | Venue | Source Relation | Fused Scope | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [RegMean](https://openreview.net/forum?id=FCnohuR6AnM) | 2023 | ICLR | Same architecture and tokenizer | Linear modules | Language models |
 | [LoRM](https://openreview.net/forum?id=ROpY0qRUXL) | 2025 | ICLR | PEFT modules over compatible bases | Linear and LoRA modules | LoRA-equipped models |
@@ -181,9 +185,9 @@
 | [RegMean++](https://openreview.net/forum?id=aHUzHRgC4m) | 2026 | TMLR | Same-family compatible models | Linear modules | Encoder, enc-dec, decoder-only |
 | [FeatCal](https://arxiv.org/abs/2605.13030) | 2026 | arXiv | Heterogeneous or projection-needed sources | Linear, normalization, PEFT modules | Post-merging decoder-only LLMs |
 
-### 基于反向传播的表征迁移
+### Backpropagation-Based Representation Transfer
 
-| 方法 | 年份 | Venue | 源模型关系 | 融合范围 | 设置 |
+| Method | Year | Venue | Source Relation | Fused Scope | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [Patient KD](https://doi.org/10.18653/v1/d19-1441) | 2019 | EMNLP | Teacher-student | Full parameters | BERT-style encoders |
 | [TinyBERT](https://aclanthology.org/2020.findings-emnlp.372) | 2020 | EMNLP Findings | Teacher-student | Full parameters | BERT-style encoders |
@@ -196,13 +200,13 @@
 
 ---
 
-## 行为级融合
+## Behavior-Level Fusion
 
-行为级融合使用源模型可观察行为训练目标模型，例如 token 分布、采样回答、推理过程、偏好、奖励、验证器标签或轨迹。
+Behavior-Level Fusion 使用 source models 的 observable behaviors 训练 target model，例如 token distributions、sampled responses、reasoning traces、preferences、rewards、verifier labels 或 trajectories。
 
 ### 分布融合
 
-| 方法 | 年份 | Venue | 源模型关系 | 行为信号 | 设置 |
+| Method | Year | Venue | Source Relation | Behavior Signal | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [Knowledge Distillation](http://arxiv.org/abs/1503.02531) | 2015 | NeurIPS DL Workshop | Teacher-student | Soft outputs | General neural networks |
 | [DistilBERT](https://arxiv.org/abs/1910.01108) | 2019 | NeurIPS Workshop | BERT teacher-student | Token distributions | BERT encoders |
@@ -210,7 +214,7 @@
 
 ### 示范融合
 
-| 方法 | 年份 | Venue | 源模型关系 | 行为信号 | 设置 |
+| Method | Year | Venue | Source Relation | Behavior Signal | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [Instruction Distillation](https://arxiv.org/abs/2212.13972) | 2023 | arXiv | Stronger teacher | Instruction responses | LLM rankers |
 | [GPT4All](https://github.com/nomic-ai/gpt4all) | 2023 | GitHub | API teacher | Assistant demonstrations | Chatbot tuning |
@@ -219,7 +223,7 @@
 
 ### 反馈融合
 
-| 方法 | 年份 | Venue | 源模型关系 | 行为信号 | 设置 |
+| Method | Year | Venue | Source Relation | Behavior Signal | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [Zephyr](https://openreview.net/forum?id=aKkAwZB6JV) | 2024 | COLM | Aligned teacher | Preference data | Chat alignment |
 | [FuseChat](https://aclanthology.org/2025.emnlp-main.1096/) | 2025 | EMNLP | Chat-model sources | Responses and preferences | Chat fusion |
@@ -227,7 +231,7 @@
 
 ### 在线策略与轨迹级融合
 
-| 方法 | 年份 | Venue | 源模型关系 | 行为信号 | 设置 |
+| Method | Year | Venue | Source Relation | Behavior Signal | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [DAgger](https://proceedings.mlr.press/v15/ross11a.html) | 2011 | AISTATS | Expert policy | Learner-state actions | Imitation learning |
 | [GKD / OPD](https://arxiv.org/abs/2306.13649) | 2024 | ICLR | Teacher on student states | Self-generated sequences | Autoregressive LMs |
@@ -241,9 +245,9 @@
 
 ---
 
-## 基准与工具
+## Benchmarks and Toolkits
 
-| 资源 | 年份 | Venue | 模态 | 异构性 | 融合类型 | 评估重点 | 开源 |
+| Resource | Year | Venue | Modalities | Heterogeneity | Fusion Type | Evaluation Focus | Open |
 | --- | :---: | :---: | --- | :---: | --- | --- | :---: |
 | [Realistic Evaluation](https://arxiv.org/abs/2409.18314) | 2024 | arXiv | Vision, text | Partial | Vision/text merging | Accuracy, compositionality | Yes |
 | [Model-GLUE](https://arxiv.org/abs/2410.05357) | 2024 | NeurIPS Datasets and Benchmarks | LLM | Yes | Heterogeneous LLM merging | Model selection, aggregation | Yes |
@@ -260,25 +264,25 @@
 
 ---
 
-## 应用
+## Applications
 
-| 应用场景 | 常见融合层级 | 代表方向 |
+| Application | Typical Fusion Levels | Representative Directions |
 | --- | --- | --- |
-| 持续学习 | 参数级、表征级、行为级 | 在限制遗忘的同时吸收新任务或新领域知识 |
-| 能力与领域整合 | 参数级、表征级、行为级 | 整合任务、领域、语言或专家能力 |
-| 安全与控制 | 参数级、行为级 | 保持安全性、迁移对齐能力、削弱不需要的行为 |
-| 模型压缩 | 表征级、行为级、模块级参数融合 | 将多个源能力转移或折叠到紧凑可部署目标模型中 |
+| Continual Learning | Parameter-Level, Representation-Level, Behavior-Level | 在限制 forgetting 的同时吸收 new task/domain knowledge |
+| Capability and Domain Integration | Parameter-Level, Representation-Level, Behavior-Level | 整合 task、domain、language 或 expert capabilities |
+| Safety and Control | Parameter-Level, Behavior-Level | 保持 safety、迁移 alignment、削弱 unwanted behaviors |
+| Model Compression | Representation-Level, Behavior-Level, module-level Parameter Fusion | 将多个 source capabilities 转移或折叠到 compact deployable target model 中 |
 
 ---
 
-## 挑战
+## Challenges
 
-| 挑战 | 重要性 |
+| Challenge | Why It Matters |
 | --- | --- |
-| 理论基础与适用条件不清晰 | 当前仍缺少统一规则来解释不同源模型兼容性、任务冲突、数据访问和目标容量下各层级方法何时有效 |
-| 异构源模型对齐困难 | 不同架构、tokenizer、模态和输出空间会破坏直接参数或表征对应关系 |
-| 评估仍不完整 | 平均分可能掩盖局部能力下降、源任务遗忘、预算差异和行为级损失 |
-| 可信模型融合 | 不安全行为、后门、隐私数据和不清晰的所有权可能从源模型传播到融合模型 |
+| Unclear Theoretical Foundations and Applicability Conditions | 当前仍缺少统一规则来解释 source compatibility、task conflict、data access 和 target capacity 下各层级方法何时有效 |
+| Difficulty in Aligning Heterogeneous Source Models | 不同 architectures、tokenizers、modalities 和 output spaces 会破坏直接 parameter 或 representation correspondence |
+| Incomplete Evaluation | average scores 可能掩盖 local capability drops、source-task forgetting、budget differences 和 behavior-level losses |
+| Trustworthy Model Fusion | unsafe behaviors、backdoors、private data 和 unclear ownership 可能从 source models 传播到 fused model |
 
 ---
 
@@ -290,6 +294,6 @@
 
 ---
 
-## 参考文献
+## References
 
-上文所列论文的 BibTeX 条目汇总在 `references.bib`。
+上文所列 papers 的 BibTeX entries 汇总在 `references.bib`。
