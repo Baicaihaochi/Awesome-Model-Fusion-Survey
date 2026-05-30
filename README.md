@@ -4,18 +4,21 @@
 
 [简体中文](README.zh-CN.md)
 
-A curated list of papers and resources organized around the survey:
+A living taxonomy and reading map for **model fusion in large language models**, organized around the survey:
 
 **From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models**.
 
-This repository follows the same single-page awesome-list style as
-Awesome-Model-Merging-Methods-Theories-Applications,
-but uses the three-level taxonomy proposed in our survey:
-**parameter-level fusion**, **representation-level fusion**, and **behavior-level fusion**.
+This repository is designed for researchers and practitioners who want to locate model-fusion work by the signal used to build the target model:
+
+- **Taxonomy:** parameter-level, representation-level, and behavior-level fusion.
+- **Paper map:** representative methods, surveys, benchmarks, toolkits, and application areas.
+- **Update trail:** a maintainable single-page index for new papers, code releases, and venue updates.
 
 The public preprint is linked by the badge above. The local survey draft is available at `main.pdf`.
 
 ---
+
+<a id="news"></a>
 
 ## News
 
@@ -23,48 +26,70 @@ The public preprint is linked by the badge above. The local survey draft is avai
 
 ---
 
-## Abstract
+<a id="overview"></a>
+
+## Overview
 
 Model fusion integrates capabilities, knowledge, representations, or behaviors from source models into a single target model that can be used without complete source models at inference time. This survey organizes prior work by the main fusion signal: parameters, intermediate representations, or observable behaviors. It also covers metrics, benchmarks, applications, challenges, and future directions for reliable model fusion.
 
 <p align="center">
-  <img src="./imgs/three_levels_tradeoffs.png" alt="Three levels of model fusion" width="780"/>
+  <img src="./imgs/figure1_general_model_fusion.png" alt="General model fusion pipeline" width="820"/>
 </p>
 
 ---
 
 ## Framework
 
-- Definition
-- News
-- Taxonomy
-- Surveys
-- Parameter-Level Fusion
-  - Arithmetic Rules
-  - Subspace Methods
-  - Optimization Methods
-  - Module Fusion
-- Representation-Level Fusion
-  - Weighting and Representation Matching
-  - Closed-Form Representation Solvers
-  - Backpropagation-Based Representation Transfer
-- Behavior-Level Fusion
-  - Distribution Fusion
-  - Demonstration Fusion
-  - Feedback Fusion
-  - On-Policy and Trajectory-Level Fusion
-- Benchmarks and Toolkits
-- Applications
-- Challenges
-- Citation
+- [News](#news)
+- [Overview](#overview)
+- [Definition](#definition)
+- [Scope and Placement Rules](#scope-rules)
+- [Taxonomy](#taxonomy)
+- [Surveys](#surveys)
+- [Parameter-Level Fusion](#parameter-level)
+  - [Arithmetic Rules](#param-arithmetic)
+  - [Subspace Methods](#param-subspace)
+  - [Optimization Methods](#param-optimization)
+  - [Module Fusion](#param-module)
+- [Representation-Level Fusion](#representation-level)
+  - [Weighting and Representation Matching](#repr-weighting)
+  - [Closed-Form Representation Solvers](#repr-closed-form)
+  - [Backpropagation-Based Representation Transfer](#repr-backpropagation)
+- [Behavior-Level Fusion](#behavior-level)
+  - [Distribution Fusion](#behavior-distribution)
+  - [Demonstration Fusion](#behavior-demonstration)
+  - [Feedback Fusion](#behavior-feedback)
+  - [On-Policy and Trajectory-Level Fusion](#behavior-on-policy)
+- [Benchmarks and Toolkits](#benchmarks-toolkits)
+- [Applications](#applications)
+- [Challenges](#challenges)
+- [Notes](#notes)
+- [Citation](#citation)
 
 ---
+
+<a id="definition"></a>
 
 ## Definition
 
 Given a set of source models, **model fusion** aims to integrate their capabilities, knowledge, representations, or behaviors into a single target model, so that the resulting model can operate at inference time without relying on complete source models.
 
 ---
+
+<a id="scope-rules"></a>
+
+## Scope and Placement Rules
+
+This index prioritizes work that contributes to model fusion for LLMs, MLLMs, or closely related neural models when the method or benchmark is useful for LLM fusion research.
+
+- **Inclusion scope:** methods, surveys, benchmarks, toolkits, and application studies that combine or transfer capabilities from multiple source models, checkpoints, adapters, representations, outputs, preferences, or trajectories into one target model or deployment recipe.
+- **Placement rule:** papers are grouped by the main fusion signal used to build or repair the target model. Boundary cases are placed under the level that best explains the core mechanism in the survey.
+- **Status convention:** `Venue` records the public venue or preprint source currently known to this repository. arXiv and preprint entries are kept when no archival venue is available.
+- **Update convention:** accepted venues, code links, benchmark status, and newly released papers can be updated as the field changes.
+
+---
+
+<a id="taxonomy"></a>
 
 ## Taxonomy
 
@@ -77,14 +102,20 @@ The survey classifies model fusion by the main source signal used during fusion:
 | Behavior-level fusion | Logits, outputs, demonstrations, preferences, rewards, trajectories | Output/API access may be enough | Works for heterogeneous or closed-source models | Training/query cost and behavior aggregation risk |
 
 <p align="center">
-  <img src="./imgs/taxonomy.png" alt="Model fusion taxonomy" width="820"/>
+  <img src="./imgs/three_levels_tradeoffs.png" alt="Tradeoffs across three model fusion levels" width="820"/>
 </p>
 
 <p align="center">
-  <img src="./imgs/figure2_attention_aware_timeline.png" alt="Model fusion timeline" width="820"/>
+  <img src="./imgs/figure2_attention_aware_timeline.jpg" alt="Timeline of model fusion research attention" width="820"/>
+</p>
+
+<p align="center">
+  <img src="./imgs/taxonomy.png" alt="Detailed model fusion taxonomy map" width="760"/>
 </p>
 
 ---
+
+<a id="surveys"></a>
 
 ## Surveys
 
@@ -102,11 +133,17 @@ The survey classifies model fusion by the main source signal used during fusion:
 
 ---
 
+<a id="parameter-level"></a>
+
 ## Parameter-Level Fusion
 
 Parameter-level fusion directly operates on source parameters, parameter deltas, checkpoints, or modules to form the target model.
 
+<a id="param-arithmetic"></a>
+
 ### Arithmetic Rules
+
+Arithmetic rules combine source weights, checkpoints, or parameter deltas with fixed or lightly tuned coefficients. They are usually training-free or nearly training-free, but rely strongly on source-model compatibility.
 
 | Method | Year | Venue | Source Relation | Fusion Object | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -118,7 +155,11 @@ Parameter-level fusion directly operates on source parameters, parameter deltas,
 | [DELLA-Merging](https://doi.org/10.48550/arXiv.2406.11617) | 2024 | arXiv | Same-base task vectors | Per-task deltas | Llama-2 experts |
 | [DiffSoup](https://doi.org/10.1007/978-3-031-73036-8_15) | 2024 | ECCV | Shared diffusion checkpoint | Diffusion weights | Text-to-image diffusion |
 
+<a id="param-subspace"></a>
+
 ### Subspace Methods
+
+Subspace methods identify, reshape, or constrain structured directions in weight or update space. They aim to improve alignment and reduce task interference before or during merging.
 
 | Method | Year | Venue | Source Relation | Fusion Object | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -127,7 +168,11 @@ Parameter-level fusion directly operates on source parameters, parameter deltas,
 | [Iso-C / CTS](https://arxiv.org/abs/2502.04959) | 2025 | ICML | Same-base task matrices | Aggregated task matrix | CLIP-ViT, LLMs |
 | [TSV](https://openaccess.thecvf.com/content/CVPR2025/html/Gargiulo_Task_Singular_Vectors_Reducing_Task_Interference_in_Model_Merging_CVPR_2025_paper.html) | 2025 | CVPR | Same-base task matrices | Per-task matrices | CLIP-ViT |
 
+<a id="param-optimization"></a>
+
 ### Optimization Methods
+
+Optimization methods treat merge coefficients, task vectors, or transformation variables as explicit optimization targets. They use geometric, gradient-based, or conflict-aware objectives to correct harmful interactions among source updates.
 
 | Method | Year | Venue | Source Relation | Fusion Object | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -136,7 +181,11 @@ Parameter-level fusion directly operates on source parameters, parameter deltas,
 | [DOGE](https://arxiv.org/abs/2504.17085) | 2025 | ICML | Same-base task vectors | Modified merged update | Vision and NLP models |
 | [GCWM](https://arxiv.org/abs/2605.09608) | 2026 | arXiv | Continual same-backbone updates | Cumulative update state | Qwen3 |
 
+<a id="param-module"></a>
+
 ### Module Fusion
+
+Module fusion combines LoRA modules, adapters, projectors, or other pluggable components instead of full model weights. It is especially useful for parameter-efficient fine-tuning and skill composition.
 
 | Method | Year | Venue | Source Relation | Fusion Object | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -147,11 +196,17 @@ Parameter-level fusion directly operates on source parameters, parameter deltas,
 
 ---
 
+<a id="representation-level"></a>
+
 ## Representation-Level Fusion
 
 Representation-level fusion uses hidden states, activations, attention maps, or representation drift as the main signal for target construction or repair.
 
+<a id="repr-weighting"></a>
+
 ### Weighting and Representation Matching
+
+Weighting and representation-matching methods use hidden representations or activations to estimate fusion weights, saliency, or component correspondence. The representation signal guides how parameters, layers, modules, or matched units should be combined.
 
 | Method | Year | Venue | Source Relation | Fused Scope | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -163,7 +218,11 @@ Representation-level fusion uses hidden states, activations, attention maps, or 
 | [MAGIC](https://doi.org/10.48550/arXiv.2512.19320) | 2025 | arXiv | Same-base or aligned sources | Full parameters and normalization | CV and Llama merging |
 | [Merging Beyond](https://arxiv.org/abs/2602.03237) | 2026 | arXiv | Sequential same-backbone updates | Full and linear parameters | Streaming LLM updates |
 
+<a id="repr-closed-form"></a>
+
 ### Closed-Form Representation Solvers
+
+Closed-form solvers cast representation matching as local regression or output-matching problems and solve them analytically. They are most practical for linear, normalization, or adapter-like modules with aligned inputs.
 
 | Method | Year | Venue | Source Relation | Fused Scope | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -174,7 +233,11 @@ Representation-level fusion uses hidden states, activations, attention maps, or 
 | [RegMean++](https://openreview.net/forum?id=aHUzHRgC4m) | 2026 | TMLR | Same-family compatible models | Linear modules | Encoder, enc-dec, decoder-only |
 | [FeatCal](https://arxiv.org/abs/2605.13030) | 2026 | arXiv | Heterogeneous or projection-needed sources | Linear, normalization, PEFT modules | Post-merging decoder-only LLMs |
 
+<a id="repr-backpropagation"></a>
+
 ### Backpropagation-Based Representation Transfer
+
+Backpropagation-based methods train the target model or added repair modules with representation losses. They can use hidden states, attention maps, or other internal signals to handle nonlinear mismatch, but require data and additional training.
 
 | Method | Year | Venue | Source Relation | Fused Scope | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -189,11 +252,17 @@ Representation-level fusion uses hidden states, activations, attention maps, or 
 
 ---
 
+<a id="behavior-level"></a>
+
 ## Behavior-Level Fusion
 
 Behavior-level fusion trains a target model using observable source behaviors such as token distributions, sampled responses, rationales, preferences, rewards, verifier labels, or trajectories.
 
+<a id="behavior-distribution"></a>
+
 ### Distribution Fusion
+
+Distribution fusion transfers source-provided soft labels, output distributions, token probabilities, or logits. It gives dense token-level supervision, but may require probability or logit access to the source models.
 
 | Method | Year | Venue | Source Relation | Behavior Signal | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -201,7 +270,11 @@ Behavior-level fusion trains a target model using observable source behaviors su
 | [DistilBERT](https://arxiv.org/abs/1910.01108) | 2019 | NeurIPS Workshop | BERT teacher-student | Token distributions | BERT encoders |
 | [InfiGFusion](https://openreview.net/forum?id=qAggjeV2JO) | 2025 | NeurIPS | Multi-source LLMs | Logit geometry | Decoder-only LLMs |
 
+<a id="behavior-demonstration"></a>
+
 ### Demonstration Fusion
+
+Demonstration fusion learns from source-generated responses, rationales, reasoning traces, tool-use traces, or trajectories. It only needs sampled outputs, but can inherit source errors, style bias, or spurious reasoning.
 
 | Method | Year | Venue | Source Relation | Behavior Signal | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -210,7 +283,11 @@ Behavior-level fusion trains a target model using observable source behaviors su
 | [Distilling Step-by-Step](https://arxiv.org/abs/2305.02301) | 2023 | ACL | Larger LLM teacher | Rationales and labels | Small reasoning LMs |
 | [Teaching Small LMs to Reason](https://aclanthology.org/2023.acl-short.151) | 2023 | ACL | Reasoning teacher | Chain-of-thought rationales | Small LMs |
 
+<a id="behavior-feedback"></a>
+
 ### Feedback Fusion
+
+Feedback fusion transfers preferences, scores, critiques, corrections, rewards, or verifier labels from source models or source-derived supervision. It is useful for alignment and safety transfer when parameters, hidden states, or full distributions are unavailable.
 
 | Method | Year | Venue | Source Relation | Behavior Signal | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -218,7 +295,11 @@ Behavior-level fusion trains a target model using observable source behaviors su
 | [FuseChat](https://aclanthology.org/2025.emnlp-main.1096/) | 2025 | EMNLP | Chat-model sources | Responses and preferences | Chat fusion |
 | [InfiFPO](https://openreview.net/forum?id=ZwBtDbuzjY) | 2025 | NeurIPS | Source preferences | Preference optimization | LLM fusion |
 
+<a id="behavior-on-policy"></a>
+
 ### On-Policy and Trajectory-Level Fusion
+
+On-policy and trajectory-level fusion obtains supervision on states induced by the target model itself, such as generated prefixes, responses, or multimodal trajectories. This reduces train-test state mismatch compared with fixed off-policy behavior data, but increases querying and training cost.
 
 | Method | Year | Venue | Source Relation | Behavior Signal | Setting |
 | --- | :---: | :---: | --- | --- | --- |
@@ -233,6 +314,8 @@ Behavior-level fusion trains a target model using observable source behaviors su
 | [X-OPD](https://arxiv.org/abs/2603.24596) | 2026 | arXiv | Cross-modal teacher | Speech trajectories | Speech LLM alignment |
 
 ---
+
+<a id="benchmarks-toolkits"></a>
 
 ## Benchmarks and Toolkits
 
@@ -253,6 +336,8 @@ Behavior-level fusion trains a target model using observable source behaviors su
 
 ---
 
+<a id="applications"></a>
+
 ## Applications
 
 | Application | Typical Fusion Levels | Representative Directions |
@@ -263,6 +348,8 @@ Behavior-level fusion trains a target model using observable source behaviors su
 | Model compression | Representation, behavior, module-level parameter fusion | Transfer or fold multiple source capabilities into compact deployable targets |
 
 ---
+
+<a id="challenges"></a>
 
 ## Challenges
 
@@ -275,6 +362,8 @@ Behavior-level fusion trains a target model using observable source behaviors su
 
 ---
 
+<a id="notes"></a>
+
 ## Notes
 
 - Categories follow the survey's three-level taxonomy rather than the taxonomy in the referenced awesome-model-merging repository.
@@ -282,6 +371,8 @@ Behavior-level fusion trains a target model using observable source behaviors su
 - This list is initialized from the local survey draft and its appendix tables. It can be expanded with new papers, code links, and accepted venue updates.
 
 ---
+
+<a id="citation"></a>
 
 ## Citation
 
