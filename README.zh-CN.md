@@ -14,6 +14,16 @@
 - **论文地图：** 代表性方法、综述、基准、工具包与应用方向。
 - **更新线索：** 以单页索引形式维护新论文、代码发布与录用信息。
 
+第一张图概括了参数级、表示级和行为级融合在融合信号、数据需求与访问条件上的实践取舍。第二张时间线展示了模型融合研究自 2023 年以来的快速增长，覆盖参数融合、表示修复、行为融合与在线策略蒸馏等方向。
+
+<p align="center">
+  <img src="./imgs/three_levels_tradeoffs.png" alt="Tradeoffs across three model fusion levels" width="820"/>
+</p>
+
+<p align="center">
+  <img src="./imgs/figure2_attention_aware_timeline.jpg" alt="Timeline of model fusion research attention" width="820"/>
+</p>
+
 公开预印本可通过上方 Preprints 小图标进入。本地论文草稿位于 `main.pdf`。
 
 ---
@@ -100,14 +110,6 @@
 | Parameter-Level Fusion | 源模型权重、任务向量、检查点、模块 | 白盒参数访问 | 低成本直接构造可部署模型 | 对参数对齐和源模型兼容性敏感 |
 | Representation-Level Fusion | 隐藏状态、激活、注意力图、表示漂移 | 隐藏状态或校准数据访问 | 可诊断并修复内部错配 | 依赖校准数据和可靠的层/组件匹配 |
 | Behavior-Level Fusion | logits、输出、示范、偏好、奖励、轨迹 | 仅输出或 API 访问也可行 | 适合异构或闭源源模型 | 训练/查询成本较高，行为聚合存在风险 |
-
-<p align="center">
-  <img src="./imgs/three_levels_tradeoffs.png" alt="Tradeoffs across three model fusion levels" width="820"/>
-</p>
-
-<p align="center">
-  <img src="./imgs/figure2_attention_aware_timeline.jpg" alt="Timeline of model fusion research attention" width="820"/>
-</p>
 
 <p align="center">
   <img src="./imgs/taxonomy.png" alt="Detailed model fusion taxonomy map" width="760"/>

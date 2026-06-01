@@ -14,6 +14,16 @@ This repository is designed for researchers and practitioners who want to locate
 - **Paper map:** representative methods, surveys, benchmarks, toolkits, and application areas.
 - **Update trail:** a maintainable single-page index for new papers, code releases, and venue updates.
 
+The first figure summarizes the practical trade-offs across parameter-, representation-, and behavior-level fusion, including the signals, data needs, and access requirements of each level. The timeline highlights the rapid growth of model-fusion research since 2023, spanning parameter fusion, representation repair, behavior fusion, and on-policy distillation.
+
+<p align="center">
+  <img src="./imgs/three_levels_tradeoffs.png" alt="Tradeoffs across three model fusion levels" width="820"/>
+</p>
+
+<p align="center">
+  <img src="./imgs/figure2_attention_aware_timeline.jpg" alt="Timeline of model fusion research attention" width="820"/>
+</p>
+
 The public preprint is linked by the badge above. The local survey draft is available at `main.pdf`.
 
 ---
@@ -100,14 +110,6 @@ The survey classifies model fusion by the main source signal used during fusion:
 | Parameter-level fusion | Source weights, task vectors, checkpoints, modules | White-box parameter access | Low-cost direct construction of one deployable model | Sensitive to parameter alignment and source compatibility |
 | Representation-level fusion | Hidden states, activations, attention maps, representation drift | Hidden-state or calibration access | Diagnoses and repairs internal mismatch | Needs calibration data and reliable layer/component matching |
 | Behavior-level fusion | Logits, outputs, demonstrations, preferences, rewards, trajectories | Output/API access may be enough | Works for heterogeneous or closed-source models | Training/query cost and behavior aggregation risk |
-
-<p align="center">
-  <img src="./imgs/three_levels_tradeoffs.png" alt="Tradeoffs across three model fusion levels" width="820"/>
-</p>
-
-<p align="center">
-  <img src="./imgs/figure2_attention_aware_timeline.jpg" alt="Timeline of model fusion research attention" width="820"/>
-</p>
 
 <p align="center">
   <img src="./imgs/taxonomy.png" alt="Detailed model fusion taxonomy map" width="760"/>
