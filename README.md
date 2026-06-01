@@ -14,15 +14,17 @@ This repository is designed for researchers and practitioners who want to locate
 - **Paper map:** representative methods, surveys, benchmarks, toolkits, and application areas.
 - **Update trail:** a maintainable single-page index for new papers, code releases, and venue updates.
 
-The first figure summarizes the practical trade-offs across parameter-, representation-, and behavior-level fusion, including the signals, data needs, and access requirements of each level. The timeline highlights the rapid growth of model-fusion research since 2023, spanning parameter fusion, representation repair, behavior fusion, and on-policy distillation.
-
 <p align="center">
   <img src="./imgs/three_levels_tradeoffs.png" alt="Tradeoffs across three model fusion levels" width="820"/>
 </p>
 
+This figure summarizes the practical trade-offs across the three fusion levels, including their fusion signals, data requirements, access needs, and typical failure modes.
+
 <p align="center">
   <img src="./imgs/figure2_attention_aware_timeline.jpg" alt="Timeline of model fusion research attention" width="820"/>
 </p>
+
+This progress timeline shows that model fusion has attracted steadily increasing researcher attention since 2023. The trend is also reflected in industrial practice, where on-policy distillation (OPD) is increasingly used to integrate or recover model capabilities in systems such as DeepSeek-V4, NVIDIA Nemotron-Cascade 2, and GLM-5.
 
 The public preprint is linked by the badge above. The local survey draft is available at `main.pdf`.
 

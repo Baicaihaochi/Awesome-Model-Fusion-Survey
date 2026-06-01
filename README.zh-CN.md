@@ -14,15 +14,17 @@
 - **论文地图：** 代表性方法、综述、基准、工具包与应用方向。
 - **更新线索：** 以单页索引形式维护新论文、代码发布与录用信息。
 
-第一张图概括了参数级、表示级和行为级融合在融合信号、数据需求与访问条件上的实践取舍。第二张时间线展示了模型融合研究自 2023 年以来的快速增长，覆盖参数融合、表示修复、行为融合与在线策略蒸馏等方向。
-
 <p align="center">
   <img src="./imgs/three_levels_tradeoffs.png" alt="Tradeoffs across three model fusion levels" width="820"/>
 </p>
 
+该图概括了三类融合层级的实践取舍，包括各自使用的融合信号、数据需求、访问条件以及常见失败模式。
+
 <p align="center">
   <img src="./imgs/figure2_attention_aware_timeline.jpg" alt="Timeline of model fusion research attention" width="820"/>
 </p>
+
+该进展时间线表明，模型融合自 2023 年以来持续受到研究者关注。这一趋势也体现在工业实践中：DeepSeek-V4、NVIDIA Nemotron-Cascade 2 和 GLM-5 等系统逐渐采用在线策略蒸馏（OPD）来整合或恢复模型能力。
 
 公开预印本可通过上方 Preprints 小图标进入。本地论文草稿位于 `main.pdf`。
 
