@@ -165,9 +165,13 @@ Parameter-Level Fusion 直接操作 source parameters、parameter deltas、check
 | Method | Year | Venue | Source Relation | Fusion Object | Setting |
 | --- | :---: | :---: | --- | --- | --- |
 | [KnOTS](https://openreview.net/pdf?id=67X93aZHII) | 2025 | ICLR | Same-base LoRA sources | LoRA task updates | CLIP-ViT, Llama3 |
-| [DOP](https://arxiv.org/abs/2506.15453) | 2025 | NeurIPS | Sequential same-base experts | Task and merged updates | ViT, Flan-T5 |
+| [DOP](https://arxiv.org/abs/2506.15453) | 2025 | NeurIPS | Sequential same-base sources | Task and merged updates | ViT, Flan-T5 |
 | [Iso-C / CTS](https://arxiv.org/abs/2502.04959) | 2025 | ICML | Same-base task matrices | Aggregated task matrix | CLIP-ViT, LLMs |
 | [TSV](https://openaccess.thecvf.com/content/CVPR2025/html/Gargiulo_Task_Singular_Vectors_Reducing_Task_Interference_in_Model_Merging_CVPR_2025_paper.html) | 2025 | CVPR | Same-base task matrices | Per-task matrices | CLIP-ViT |
+| [STAR](https://arxiv.org/abs/2502.10339) | 2025 | NAACL | Same-base task vectors | Spectral task updates | LLMs |
+| [Superpose Features](https://aclanthology.org/2025.emnlp-main.210/) | 2025 | EMNLP | Same-base task sources | Task-specific features | LLMs |
+| [DC-Merge](https://arxiv.org/abs/2603.06242) | 2026 | CVPR | Task-adapted sources | Direction-consistent deltas | LLaVA |
+| [Orthogonal Model Merging](https://arxiv.org/abs/2602.05943) | 2026 | arXiv | Same-base task sources | Orthogonal task directions | LLMs, VLMs |
 
 <a id="param-optimization"></a>
 
@@ -180,6 +184,9 @@ Parameter-Level Fusion 直接操作 source parameters、parameter deltas、check
 | [AWD](https://arxiv.org/abs/2411.18729) | 2024 | arXiv | Same-base task vectors | Disentangled task vectors | ViT, RoBERTa |
 | [WUDI](https://proceedings.mlr.press/v267/cheng25h.html) | 2025 | ICML | Same-base task vectors | Merged task vector | ViT, RoBERTa, Llama |
 | [DOGE](https://arxiv.org/abs/2504.17085) | 2025 | ICML | Same-base task vectors | Modified merged update | Vision and NLP models |
+| [NAN](https://arxiv.org/abs/2505.16148) | 2025 | arXiv | Same-base source models | Merge coefficients | LLMs, MLLMs |
+| [MergOPT](https://openreview.net/forum?id=C21rz8mo65) | 2026 | ICLR | Fine-tuned source models | Merge-aware optimizer | LLM source models |
+| [EvoGM](https://arxiv.org/abs/2605.29295) | 2026 | ICML | LLM source models | Evolutionary merge generator | Qwen/Llama LLMs |
 | [GCWM](https://arxiv.org/abs/2605.09608) | 2026 | arXiv | Continual same-backbone updates | Cumulative update state | Qwen3 |
 
 <a id="param-module"></a>
@@ -194,6 +201,9 @@ Parameter-Level Fusion 直接操作 source parameters、parameter deltas、check
 | [Lora-Flow](https://aclanthology.org/2024.acl-long.699/) | 2024 | ACL | Shared-backbone LoRAs | LoRA modules | Llama-2 |
 | [HydraOpt](https://aclanthology.org/2025.emnlp-main.1365/) | 2025 | EMNLP | Shared-backbone adapters | Low-rank adapters | Llama/Qwen-style LLMs |
 | [LoRASoup](https://aclanthology.org/2025.coling-industry.14/) | 2025 | COLING Industry | Shared-backbone LoRAs | LoRA modules | Llama-7B |
+| [RobustMerge](https://arxiv.org/abs/2502.17159) | 2025 | NeurIPS | PEFT MLLM sources | Direction-robust PEFT modules | LLaVA |
+| [Adaptive LoRA Merge](https://arxiv.org/abs/2505.24174) | 2025 | ACL | Same-base LoRA sources | LoRA modules and pruning | Low-resource generation |
+| [Label-Free LoRA Merging](https://arxiv.org/abs/2603.26317) | 2026 | arXiv | Cross-task LoRA sources | Null-space compressed LoRAs | LLMs, VLMs |
 
 ---
 
@@ -217,7 +227,10 @@ Representation-Level Fusion 以 hidden states、activations、attention maps 或
 | [AIM](https://openreview.net/forum?id=T4qJuQCFAK) | 2025 | NeurIPS | Same-base LLM checkpoints | Full parameters | Decoder-only LLMs |
 | [ACM](https://arxiv.org/abs/2505.14009) | 2025 | arXiv | Same-base LLM checkpoints | Full parameters | Decoder-only LLMs |
 | [MAGIC](https://doi.org/10.48550/arXiv.2512.19320) | 2025 | arXiv | Same-base or aligned sources | Full parameters and normalization | CV and Llama merging |
+| [SeMe](https://arxiv.org/abs/2505.20144) | 2025 | arXiv | Language-model sources | Semantic-aligned components | Language models |
+| [Transport and Merge](https://arxiv.org/abs/2602.05495) | 2026 | arXiv | Heterogeneous LLM sources | Cross-architecture transported weights | LLMs |
 | [Merging Beyond](https://arxiv.org/abs/2602.03237) | 2026 | arXiv | Sequential same-backbone updates | Full and linear parameters | Streaming LLM updates |
+| [PivotMerge](https://arxiv.org/abs/2604.22823) | 2026 | arXiv | Heterogeneous MLLM sources | Post-alignment merged components | MLLMs |
 
 <a id="repr-closed-form"></a>
 
