@@ -92,6 +92,7 @@ This index prioritizes work that contributes to model fusion for LLMs, MLLMs, or
 
 - **Inclusion scope:** methods, surveys, benchmarks, toolkits, and application studies that combine or transfer capabilities from multiple source models, checkpoints, adapters, representations, outputs, preferences, or trajectories into one target model or deployment recipe.
 - **Placement rule:** papers are grouped by the main fusion signal used to build or repair the target model. Boundary cases are placed under the level that best explains the core mechanism in the survey.
+- **Distillation boundary:** teacher-student distillation is included when one or more independent teacher/source models transfer capabilities into a target model; pure self-distillation without a distinct source model is excluded.
 - **Status convention:** `Venue` records the public venue or preprint source currently known to this repository. arXiv and preprint entries are kept when no archival venue is available.
 - **Update convention:** accepted venues, code links, benchmark status, and newly released papers can be updated as the field changes.
 
@@ -305,11 +306,25 @@ On-policy and trajectory-level fusion obtains supervision on states induced by t
 | --- | :---: | :---: | --- | --- | --- |
 | [DAgger](https://proceedings.mlr.press/v15/ross11a.html) | 2011 | AISTATS | Expert policy | Learner-state actions | Imitation learning |
 | [GKD / OPD](https://arxiv.org/abs/2306.13649) | 2024 | ICLR | Teacher on student states | Self-generated sequences | Autoregressive LMs |
-| [Self-Distilled Reasoner](https://arxiv.org/abs/2601.18734) | 2026 | arXiv | Self-distillation | Reasoning traces | Reasoning LLMs |
+| [CORD](https://arxiv.org/abs/2601.16547) | 2026 | arXiv | Text-conditioned internal teacher | Audio-conditioned rollouts | Audio LLM reasoning |
+| [Prefix OPD](https://arxiv.org/abs/2602.15260) | 2026 | arXiv | Teacher on short student prefixes | Prefix-level token signals | Efficient reasoning OPD |
 | [SODA](https://arxiv.org/abs/2604.03873) | 2026 | arXiv | Black-box teacher | Semi-on-policy data | Black-box distillation |
+| [EOPD](https://arxiv.org/abs/2603.07079) | 2026 | ICML | Uncertainty-aware teacher | Entropy-aware KL signals | Stable reasoning OPD |
+| [DP-OPD](https://arxiv.org/abs/2604.04461) | 2026 | arXiv | Private teacher supervision | DP token-level signals | Privacy-preserving OPD |
+| [SCOPE](https://arxiv.org/abs/2604.10688) | 2026 | arXiv | Correctness-routed teacher | Calibrated KL and MLE signals | Signal-adaptive OPD |
+| [TCOD](https://arxiv.org/abs/2604.24005) | 2026 | arXiv | Temporal curriculum teacher | Multi-turn rollout curriculum | Autonomous agents |
 | [Lightning OPD](https://arxiv.org/abs/2604.13010) | 2026 | arXiv | Teacher-logit source | Offline OPD signals | Reasoning LLMs |
 | [TIP](https://arxiv.org/abs/2604.14084) | 2026 | arXiv | Sampled-token teacher | Token-importance signals | Token-efficient OPD |
 | [Demystifying OPD](https://arxiv.org/abs/2604.08527) | 2026 | arXiv | Rollout teacher | Stabilized token signals | OPD stabilization |
+| [MAD-OPD](https://arxiv.org/abs/2605.01347) | 2026 | arXiv | Multi-agent teacher debate | Debate-derived supervision | Multi-agent OPD |
+| [SOD](https://arxiv.org/abs/2605.07725) | 2026 | arXiv | Teacher on tool-use steps | Step-weighted token signals | Small LLM agents |
+| [Draft-OPD](https://arxiv.org/abs/2605.29343) | 2026 | arXiv | Target verifier teacher | Draft-induced error states | Speculative draft models |
+| [SFD / Lookahead Group Reward](https://arxiv.org/abs/2605.30833) | 2026 | arXiv | Teacher confidence lookahead | Group-normalized lookahead rewards | Long-horizon OPD |
+| [TRB](https://arxiv.org/abs/2605.31159) | 2026 | arXiv | Trust-region teacher blending | Warmed-up rollout policies | Stable OPD warmup |
+| [POPD / TOPD](https://arxiv.org/abs/2605.31490) | 2026 | arXiv | Teacher on controlled rollouts | Progressive/truncated horizons | Rollout-efficient OPD |
+| [Trajectory-aware OPD](https://arxiv.org/abs/2606.00305) | 2026 | arXiv | Near-future teacher guidance | Multi-token trajectory signals | Reasoning-trajectory repair |
+| [OPD+](https://arxiv.org/abs/2606.01039) | 2026 | arXiv | f-divergence teacher objective | Corrected advantage signals | Generalized OPD optimization |
+| [TrOPD](https://arxiv.org/abs/2606.01249) | 2026 | arXiv | Trust-region teacher supervision | Reliable token-level regions | Distribution-mismatch OPD |
 | [Video-OPD](https://arxiv.org/abs/2602.02994) | 2026 | arXiv | Multimodal teacher | Video trajectories | Video grounding MLLMs |
 | [X-OPD](https://arxiv.org/abs/2603.24596) | 2026 | arXiv | Cross-modal teacher | Speech trajectories | Speech LLM alignment |
 
