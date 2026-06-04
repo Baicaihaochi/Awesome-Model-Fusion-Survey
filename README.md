@@ -4,6 +4,12 @@
 
 [简体中文](README.zh-CN.md)
 
+<a id="definition"></a>
+
+## What Is Model Fusion?
+
+Given a set of source models, **model fusion** aims to integrate their capabilities, knowledge, representations, or behaviors into a single target model, so that the resulting model can operate at inference time without relying on complete source models.
+
 A living taxonomy and reading map for **model fusion in large language models**, organized around the survey:
 
 **From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models**.
@@ -52,9 +58,9 @@ Model fusion integrates capabilities, knowledge, representations, or behaviors f
 
 ## Framework
 
+- [What Is Model Fusion?](#definition)
 - [News](#news)
 - [Overview](#overview)
-- [Definition](#definition)
 - [Scope and Placement Rules](#scope-rules)
 - [Taxonomy](#taxonomy)
 - [Surveys](#surveys)
@@ -77,16 +83,6 @@ Model fusion integrates capabilities, knowledge, representations, or behaviors f
 - [Challenges](#challenges)
 - [Notes](#notes)
 - [Citation](#citation)
-
----
-
-<a id="definition"></a>
-
-## Definition
-
-Given a set of source models, **model fusion** aims to integrate their capabilities, knowledge, representations, or behaviors into a single target model, so that the resulting model can operate at inference time without relying on complete source models.
-
----
 
 <a id="scope-rules"></a>
 

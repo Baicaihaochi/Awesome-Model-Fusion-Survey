@@ -4,6 +4,12 @@
 
 [English](README.md)
 
+<a id="definition"></a>
+
+## 什么是模型融合？
+
+给定一组源模型，**模型融合** 旨在把源模型的能力、知识、表示或行为整合到一个单一目标模型中，使目标模型在推理阶段不依赖完整源模型。
+
 本仓库是面向 **大语言模型融合** 的持续更新分类体系与阅读地图，围绕综述论文整理相关论文与资源：
 
 **From Parameters to Behaviors: A Survey of Model Fusion for Large Language Models**。
@@ -52,9 +58,9 @@
 
 ## 目录
 
+- [什么是模型融合？](#definition)
 - [最新动态](#news)
 - [概览](#overview)
-- [定义](#definition)
 - [收录范围与放置规则](#scope-rules)
 - [分类体系](#taxonomy)
 - [相关综述](#surveys)
@@ -77,16 +83,6 @@
 - [Challenges](#challenges)
 - [说明](#notes)
 - [Citation](#citation)
-
----
-
-<a id="definition"></a>
-
-## 定义
-
-给定一组源模型，**模型融合** 旨在把源模型的能力、知识、表示或行为整合到一个单一目标模型中，使目标模型在推理阶段不依赖完整源模型。
-
----
 
 <a id="scope-rules"></a>
 
