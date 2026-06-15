@@ -172,6 +172,9 @@ Subspace methods identify, reshape, or constrain structured directions in weight
 | [Superpose Features](https://aclanthology.org/2025.emnlp-main.210/) | 2025 | EMNLP | Same-base task sources | Task-specific features | LLMs |
 | [DC-Merge](https://arxiv.org/abs/2603.06242) | 2026 | CVPR | Task-adapted sources | Direction-consistent deltas | LLaVA |
 | [Orthogonal Model Merging](https://arxiv.org/abs/2602.05943) | 2026 | arXiv | Same-base task sources | Orthogonal task directions | LLMs, VLMs |
+| [Extra-Merge](https://arxiv.org/abs/2605.26484) | 2026 | ICML | Pre-training checkpoints | Rank-1 merge subspace | LLaMA-style LMs |
+| [Saliency-Aware Model Merging](https://arxiv.org/abs/2606.00511) | 2026 | ICML | Same-base task sources | Saliency-weighted task vectors | Vision and language models |
+| [ResMerge](https://arxiv.org/abs/2606.02252) | 2026 | arXiv | RL-trained LLM sources | Residual spectral task vectors | Reasoning LLMs |
 
 <a id="param-optimization"></a>
 
@@ -188,6 +191,10 @@ Optimization methods treat merge coefficients, task vectors, or transformation v
 | [MergOPT](https://openreview.net/forum?id=C21rz8mo65) | 2026 | ICLR | Fine-tuned source models | Merge-aware optimizer | LLM source models |
 | [EvoGM](https://arxiv.org/abs/2605.29295) | 2026 | ICML | LLM source models | Evolutionary merge generator | Qwen/Llama LLMs |
 | [GCWM](https://arxiv.org/abs/2605.09608) | 2026 | arXiv | Continual same-backbone updates | Cumulative update state | Qwen3 |
+| [Tunable MAGMAX](https://arxiv.org/abs/2605.20803) | 2026 | arXiv | Continual source updates | Preference-aware merge weights | Continual learning |
+| [ODE Perspective](https://arxiv.org/abs/2605.19409) | 2026 | ICML | Continual source updates | ODE-guided merge dynamics | Continual LLM merging |
+| [Decentralized Instruction Tuning](https://arxiv.org/abs/2606.01717) | 2026 | ICML | Decentralized instruction-tuned sources | Conflict-aware weight merging | Qwen2.5-VL |
+| [SWUDI](https://arxiv.org/abs/2606.07289) | 2026 | arXiv | Same-base multi-task sources | Spectral closed-form solver | LLMs, MLLMs |
 
 <a id="param-module"></a>
 
@@ -204,6 +211,8 @@ Module fusion combines LoRA modules, adapters, projectors, or other pluggable co
 | [RobustMerge](https://proceedings.neurips.cc/paper_files/paper/2025/hash/67101f97dc23fcc10346091181fff6cb-Abstract-Conference.html) | 2025 | NeurIPS | PEFT MLLM sources | Direction-robust PEFT modules | LLaVA |
 | [Adaptive LoRA Merge](https://aclanthology.org/2025.findings-acl.990/) | 2025 | ACL | Same-base LoRA sources | LoRA modules and pruning | Low-resource generation |
 | [Label-Free LoRA Merging](https://arxiv.org/abs/2603.26317) | 2026 | CVPR | Cross-task LoRA sources | Null-space compressed LoRAs | LLMs, VLMs |
+| [Compress then Merge](https://arxiv.org/abs/2606.03723) | 2026 | ICML | Multiple LoRA sources | Compressed low-rank adapter | Llama-3 |
+| [Preference Delta Aggregation](https://arxiv.org/abs/2606.00357) | 2026 | arXiv | Preference-tuned LoRA sources | Aggregated preference deltas | Qwen/Tulu LLMs |
 
 ---
 
@@ -263,6 +272,7 @@ Backpropagation-based methods train the target model or added repair modules wit
 | [ProbSurgery](https://openreview.net/forum?id=a02CH43z1G) | 2025 | ICML | Same-base multi-task merged models | Repair modules | Multi-task model merging |
 | [RECALL](https://aclanthology.org/2025.emnlp-main.829/) | 2025 | EMNLP | Continual same-family checkpoints | Linear and normalization modules | In-domain checkpoint sequences |
 | [NUFILT](https://openreview.net/forum?id=HDIf3fYqPP) | 2026 | ICLR | Continual same-backbone checkpoints | Full parameters and PEFT modules | Data-free continual merging |
+| [OPRD](https://arxiv.org/abs/2606.06021) | 2026 | arXiv | Teacher on student rollouts | Full parameters via hidden states | Reasoning LLMs |
 
 ---
 
@@ -340,6 +350,26 @@ On-policy and trajectory-level fusion obtains supervision on states induced by t
 | [TrOPD](https://arxiv.org/abs/2606.01249) | 2026 | arXiv | Trust-region teacher supervision | Reliable token-level regions | Distribution-mismatch OPD |
 | [Video-OPD](https://arxiv.org/abs/2602.02994) | 2026 | arXiv | Multimodal teacher | Video trajectories | Video grounding MLLMs |
 | [X-OPD](https://arxiv.org/abs/2603.24596) | 2026 | arXiv | Cross-modal teacher | Speech trajectories | Speech LLM alignment |
+| [Uni-OPD](https://arxiv.org/abs/2605.03677) | 2026 | arXiv | Single or multiple teachers | Dual-perspective OPD signals | LLMs, MLLMs |
+| [vOPD](https://arxiv.org/abs/2605.07865) | 2026 | arXiv | Teacher on student states | Control-variate token signals | Reasoning LLMs |
+| [EffOPD](https://arxiv.org/abs/2605.11739) | 2026 | arXiv | Teacher on student states | Extrapolated update signals | Efficient OPD |
+| [dGRPO](https://arxiv.org/abs/2605.12227) | 2026 | arXiv | Stronger teacher | Dense OPD plus rewards | Long-context reasoning |
+| [MOPD](https://arxiv.org/abs/2605.12652) | 2026 | arXiv | Peer-conditioned teacher | Multi-rollout success/failure signals | Reasoning and tool use |
+| [TGPO](https://arxiv.org/abs/2605.13230) | 2026 | arXiv | Teacher-guided policy | Token guidance plus rewards | Reasoning LLMs |
+| [f-OPD](https://arxiv.org/abs/2605.17862) | 2026 | arXiv | Teacher on buffered rollouts | Freshness-aware signals | Long-horizon agents |
+| [TA-OPD](https://arxiv.org/abs/2605.26844) | 2026 | arXiv | Teacher on student rollouts | Teachability-selected tokens | Reasoning LLMs |
+| [ESR](https://arxiv.org/abs/2605.27028) | 2026 | arXiv | Teacher on early rollouts | Early-stopped token signals | Efficient OPD |
+| [CaMOPD](https://arxiv.org/abs/2605.27115) | 2026 | arXiv | Multiple teachers | Counteraction-aware token gaps | Capability recovery |
+| [Data-Efficient ASR OPD](https://arxiv.org/abs/2605.28139) | 2026 | arXiv | Qwen-ASR teacher | Audio-conditioned rollouts | Speech LMs |
+| [ADWIN](https://arxiv.org/abs/2605.28396) | 2026 | arXiv | Teacher on adaptive windows | Horizon-aware prefix signals | Efficient reasoning OPD |
+| [RAFT](https://arxiv.org/abs/2606.00147) | 2026 | arXiv | Frozen source checkpoint | Answer-conditioned trajectories | Domain fine-tuning |
+| [VGS](https://arxiv.org/abs/2606.00564) | 2026 | arXiv | Vision-language teacher | Visual-grounding gradients | VLM reasoning |
+| [OmniOPD](https://arxiv.org/abs/2606.01476) | 2026 | arXiv | Black-box teacher | Chunk-level semantic signals | Logit-free OPD |
+| [FiRe-OPD](https://arxiv.org/abs/2606.02684) | 2026 | arXiv | Single or multiple teachers | Filtered and reweighted signals | Selective OPD |
+| [GNDPO](https://arxiv.org/abs/2606.09091) | 2026 | arXiv | Stronger multimodal teacher | Globally normalized advantages | MLLM reasoning |
+| [SG-OPD](https://arxiv.org/abs/2606.09304) | 2026 | arXiv | Teacher plus verifier | Sign-consistency gated signals | Math reasoning |
+| [Cross-Tokenizer OPD](https://arxiv.org/abs/2606.09456) | 2026 | arXiv | Cross-family teacher | Token-mapped distributions | Cross-tokenizer LLMs |
+| [KAT](https://arxiv.org/abs/2606.09471) | 2026 | arXiv | Teacher on student rollouts | KL-trap termination signals | Efficient OPD |
 
 ---
 
