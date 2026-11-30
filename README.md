@@ -429,6 +429,7 @@ On-policy and trajectory-level fusion queries source supervision on states gener
 | [OPDSearch+](https://arxiv.org/abs/2608.24310) | 2026 | arXiv | Frozen instruct teacher | Token distributions on live-search trajectories | Search-augmented reasoning |
 | [OPDVR](https://arxiv.org/abs/2608.24696) | 2026 | arXiv | Teacher plus verifiable rewards | Correctness-gated token signals | Math reasoning |
 | [D³-MOPD](https://arxiv.org/abs/2608.24987) | 2026 | arXiv | Four domain-expert teachers | Dynamically scheduled reverse KL | Multi-domain LLMs |
+| [Rethinking Self-Distillation (Multi-Teacher)](https://arxiv.org/abs/2610.04272) | 2026 | arXiv | Same-base RL expert teachers | Controlled SFT, Soft-KD, Offline-MOPD, MOPD & weight merging | Multi-domain & agentic LLMs |
 
 ---
 
